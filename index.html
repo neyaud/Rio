@@ -1,0 +1,153 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rio və biz</title>
+<meta name="claude:search" content="A relationship day counter with an animated cocker spaniel named Rio. You pet, feed and play with him while a live timer counts time since a first message.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#fff6e6;--ink:#4a2508;--card:#ffe7bd;--acc:#b9540c;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.4 'Nunito',system-ui;text-align:center;-webkit-user-select:none;user-select:none;transition:.6s}
+body.night{--bg:#1d2142;--ink:#ffeccc;--card:#2e3460;--acc:#ffb45c;color-scheme:dark}
+main{max-width:440px;margin:auto;padding:14px}
+h1{font-size:64px;line-height:1;color:var(--acc)}
+#clock{font-size:22px;font-variant-numeric:tabular-nums}
+#room{position:relative;height:370px;margin:10px 0;border-radius:180px 180px 28px 28px;background:var(--card);overflow:hidden;touch-action:none;cursor:pointer}
+#sky{position:absolute;top:22px;left:44px;font-size:34px}
+.fx{position:absolute;pointer-events:none;animation:up 2.2s ease-out forwards;font-size:28px}
+#say{position:absolute;bottom:10px;left:12px;right:12px;background:var(--bg);border-radius:18px;padding:6px 10px}
+.row{display:flex;gap:8px}
+button{flex:1;font:700 15px 'Nunito',system-ui;padding:10px 4px;border:0;border-radius:16px;background:var(--card);color:var(--ink)}
+section{background:var(--card);border-radius:22px;padding:14px;margin-top:12px}
+progress{width:100%;height:12px;accent-color:var(--acc)}
+#dog{position:absolute;width:320px;height:320px;left:50%;margin-left:-160px;bottom:30px}
+#dog svg{width:100%;height:100%;overflow:visible}
+#head,#body,#tail,#haunch,.leg,.back,.earl,.earr,.eyes{transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .5s}
+#body{transform-origin:120px 195px}#head{transform-origin:108px 175px}.eyes{transform-origin:108px 116px}.tongue{transform-origin:108px 160px;animation:pant .8s ease-in-out infinite}
+#haunch,.shut,#cap,#scarf{opacity:0}.night #cap,.cold #scarf{opacity:1}
+.wag{transform-origin:228px 200px;animation:wag .5s ease-in-out infinite alternate}
+.earl{animation:ear 3s ease-in-out infinite}.earr{animation:ear 3s ease-in-out infinite reverse}
+.sit #body{transform:rotate(27deg)}.sit .back{opacity:0}.sit #haunch{opacity:1}.sit #tail{transform:translate(-14px,60px)}
+.blink .eyes,.happy .eyes,.sleep .eyes{transform:scaleY(.05);opacity:0}.blink .shut,.happy .shut,.sleep .shut{opacity:1}
+.happy #head{transform:rotate(-10deg)}
+.sleep #body{transform:translateY(36px)}.sleep #head{transform:translate(-6px,84px) rotate(-8deg)}.sleep .leg{transform:translateY(12px) rotate(75deg)}.sleep #tail{transform:translate(0,40px)}.sleep .wag,.sleep .tongue{animation:none}.sleep .tongue{opacity:0}
+.cold #dog svg{animation:sh .15s linear infinite}.hop #dog svg{animation:hop .7s}
+@keyframes wag{from{transform:rotate(-13deg)}to{transform:rotate(16deg)}}
+@keyframes br{50%{transform:translateY(2px)}}
+@keyframes ear{50%{rotate:2.5deg}}
+@keyframes pant{50%{transform:scaleY(.65)}}
+@keyframes step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes run{35%{translate:-55px 0}70%{translate:40px 0}}
+@keyframes sh{50%{translate:3px 0}}
+@keyframes hop{30%{translate:0 -30px;rotate:5deg}60%{rotate:-4deg}}
+@keyframes up{to{translate:0 -230px;opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.tiles p{flex:1;background:var(--card);border-radius:16px;padding:4px;margin-top:6px;font-size:12px}.tiles b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.suit{opacity:0;transition:opacity .5s}.night .pj,.rain .coat{opacity:1}
+.sky{position:fixed;inset:0;pointer-events:none;display:none;z-index:5}.night .stars,.rain .drops{display:block}
+.sky i{position:absolute}.stars i{width:3px;height:3px;border-radius:2px;background:#fff;animation:tw 3s infinite}.drops i{width:2px;height:14px;background:#6ba6e8;animation:fall .9s linear infinite}
+#love{position:fixed;inset:0;z-index:9;background:#0008;display:grid;place-items:center;padding:30px}#love[hidden]{display:none}#love>div{background:var(--bg);border-radius:24px;padding:24px}#love button{margin-top:14px;padding:10px 24px}
+@keyframes tw{50%{opacity:.2}}
+@keyframes fall{from{translate:0 -100px}to{translate:0 100px;opacity:0}}
+body{background:linear-gradient(#FFE8D6,#FFF4E8 45%,#FDE2E4) fixed;color:#4A3525;min-height:100vh}
+body.cold{background:linear-gradient(#DBEAFE,#EFF6FF,#F1F5F9) fixed}body.rain{background:linear-gradient(#CBD5E1,#E2E8F0,#F1F5F9) fixed}
+body.night{background:linear-gradient(#0F172A,#1E293B 50%,#312E81) fixed;color:#F8FAFC}
+body{--card:#ffffff9e;--acc:#f43f5e}body.night{--card:#1e293b94;--acc:#fb7185}
+section,.tiles p,button,#say{background:var(--card);border:1px solid #ffffff55;box-shadow:0 10px 30px #8a5c3a14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+button:active{scale:.92}#room{background:none;overflow:visible;height:340px}
+#room:before{content:"";position:absolute;bottom:34px;left:12%;right:12%;height:52px;border-radius:50%;background:#fed7aa66;border:2px dashed #b4530944}
+#dog{width:310px;height:274px;margin-left:-155px;bottom:42px}#dog svg{filter:drop-shadow(0 12px 14px #5c381c29)}
+#say{bottom:0;left:20px;right:20px;border-radius:99px}
+#body{transform-origin:150px 240px}#head{transform-origin:150px 170px}.eyes{transform-origin:150px 122px}.tongue{transform-origin:150px 151px}.wag{transform-origin:205px 212px}.earl{transform-origin:108px 110px}.earr{transform-origin:192px 110px}
+#scarf{transition:transform .8s}
+.stand #head,.stand #scarf{transform:translateY(-18px)}.stand #body{transform:translateY(-18px)}.stand .leg{transform:scaleY(1.55)}.stand #tail{transform:translateY(-16px)}
+.sleep #head{transform:translateY(34px) rotate(-9deg)}.sleep #body{transform:scaleY(.85)}.sleep .leg{transform:none}.sleep #tail{transform:none}.sleep #scarf{transform:translateY(26px)}
+.run .a{animation:paw .25s infinite alternate}.run .b{animation:paw .25s infinite alternate-reverse}
+@keyframes paw{to{translate:0 -12px}}
+#dog{translate:0}#toy{position:absolute;font-size:36px;z-index:3;pointer-events:none}
+#head{transition:transform .8s,rotate .3s,translate .3s}#brow{opacity:0}.sad #brow{opacity:1}.sad .tongue{opacity:0}
+.walk #head,.walk #body,.walk #scarf,.run #head,.run #body,.run #scarf{transform:translateY(-18px)}.walk .leg,.run .leg{transform:scaleY(1.55)}.walk #tail,.run #tail{transform:translateY(-16px)}
+.walk .a{animation:paw .45s infinite alternate}.walk .b{animation:paw .45s infinite alternate-reverse}
+.lie #head{transform:translateY(34px)}.lie #body{transform:scaleY(.8) scaleX(1.12)}.lie .leg{transform:translateY(6px)}.lie #scarf{transform:translateY(30px)}
+select,textarea{width:100%;font:600 16px 'Nunito',system-ui;margin-top:8px;padding:8px;border-radius:12px;border:0;background:var(--bg,#fff8);color:inherit;-webkit-user-select:text;user-select:text}
+</style><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Rio və biz"></head><body><div class="sky stars"></div><div class="sky drops"></div><div id="love" hidden><div><p style="font-size:48px">💌</p><h2>19:33</h2><p>İlk mesajın gəldiyi dəqiqə. Ona bir ürək göndər ❤️</p><button onclick="this.closest('#love').hidden=true">Göndərəcəm</button></div></div><main>
+<p>Biz danışırıq</p><h1 id="days"></h1><div class="row tiles"><p><b id="th"></b>saat</p><p><b id="tm"></b>dəqiqə</p><p><b id="ts"></b>saniyə</p></div>
+<div id="room"><div id="sky"></div>
+<div id="dog"><svg viewBox="0 0 300 265" role="img" aria-label="Rio">
+<defs><linearGradient id="f" x2="0" y2="1"><stop stop-color="#E7AC63"/><stop offset="1" stop-color="#C8863B"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="#F7D9A8"/><stop offset="1" stop-color="#E7B977"/></linearGradient><linearGradient id="e" x2="0" y2="1"><stop stop-color="#C9873B"/><stop offset="1" stop-color="#9A6024"/></linearGradient></defs>
+<g id="tail"><g class="wag"><path d="M202 212C228 202 245 182 240 170C235 158 218 168 208 182C202 190 196 202 202 212Z" fill="url(#f)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/></g></g>
+<ellipse cx="108" cy="232" rx="24" ry="13" fill="#B87A35" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="192" cy="232" rx="24" ry="13" fill="#B87A35" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/>
+<g id="body"><path d="M92 200C92 172 118 156 150 156S208 172 208 200S182 242 150 242S92 228 92 200Z" fill="url(#f)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="150" cy="195" rx="34" ry="30" fill="url(#l)"/><path class="suit pj" d="M98 190Q150 206 202 190L196 230Q150 248 104 230Z" fill="#8f98f8" stroke="#4F46E5" stroke-width="2.5"/><path class="suit coat" d="M98 190Q150 206 202 190L196 230Q150 248 104 230Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/></g>
+<g class="leg a" style="transform-origin:130px 240px"><rect x="118" y="208" width="24" height="34" rx="12" fill="url(#f)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="130" cy="240" rx="15" ry="8" fill="url(#l)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/></g><g class="leg b" style="transform-origin:170px 240px"><rect x="158" y="208" width="24" height="34" rx="12" fill="url(#f)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="170" cy="240" rx="15" ry="8" fill="url(#l)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g id="head"><g class="earl"><path d="M104 102C76 105 58 140 62 178C64 198 76 208 88 202C100 196 108 175 110 148C112 128 110 110 104 102Z" fill="url(#e)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/></g><g class="earr"><path d="M104 102C76 105 58 140 62 178C64 198 76 208 88 202C100 196 108 175 110 148C112 128 110 110 104 102Z" transform="matrix(-1 0 0 1 300 0)" fill="url(#e)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/></g>
+<circle cx="150" cy="126" r="50" fill="url(#f)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="150" cy="144" rx="28" ry="20" fill="url(#l)"/><path d="M132 82Q144 68 152 80Q162 68 168 82" fill="url(#f)" stroke="#8A5622" stroke-width="2.5" stroke-linejoin="round"/>
+<path id="brow" d="M118 111L138 103M162 103L182 111" stroke="#5A3921" stroke-width="3.5" stroke-linecap="round" fill="none"/><g class="eyes"><circle cx="129" cy="122" r="8.5" fill="#231710"/><circle cx="171" cy="122" r="8.5" fill="#231710"/><circle cx="126" cy="119" r="3" fill="#fff"/><circle cx="168" cy="119" r="3" fill="#fff"/></g>
+<path class="shut" d="M120 123Q129 131 138 123M162 123Q171 131 180 123" fill="none" stroke="#3D2618" stroke-width="3.2" stroke-linecap="round"/>
+<ellipse cx="114" cy="137" rx="8" ry="5" fill="#F472B6" opacity=".4"/><ellipse cx="186" cy="137" rx="8" ry="5" fill="#F472B6" opacity=".4"/>
+<path class="tongue" d="M144 151Q150 172 156 151Z" fill="#FB7185"/><ellipse cx="150" cy="137" rx="9" ry="6.5" fill="#2A1B14"/><path d="M138 148Q144 154 150 148Q156 154 162 148" fill="none" stroke="#5A3921" stroke-width="2.4" stroke-linecap="round"/>
+<g id="cap"><path d="M110 92Q145 40 205 68Q182 88 175 94Z" fill="#6366F1"/><rect x="106" y="86" width="84" height="12" rx="6" fill="#E0E7FF"/><circle cx="206" cy="68" r="8" fill="#fff" stroke="#6366F1"/></g></g>
+<g id="scarf"><path d="M108 170Q150 188 192 170L190 182Q150 198 110 182Z" fill="#EF4444"/><path d="M168 183l10 33-18 2-7-31z" fill="#DC2626"/></g></svg></div>
+<div id="toy" hidden>🎾</div><div id="say"></div></div>
+<div class="row"><button id="bone">🦴 Yedizdir</button><button id="ball">🎾 Oynat</button><button id="wx">🌤 Hava</button></div>
+<section id="stats"></section><section><p id="age"></p><p><b id="lvl"></b></p><progress id="bar" max="1"></progress><p id="next"></p></section>
+<section><p><b>Aylıq xatirələr</b></p><select id="mon"></select><textarea id="memo" rows="3" placeholder="Bu aydan ən gözəl xatirəni yaz…"></textarea></section></main>
+<script>
+const S=new Date('2026-09-30T19:33:00+04:00'),$=i=>document.getElementById(i),room=$('room'),B=document.body,D=864e5;
+let shown,last=Date.now(),wx=null,temp=null,mode=0,n=0;
+const say=t=>$('say').textContent=t;
+function fx(e,x){const s=document.createElement('span');s.className='fx';s.textContent=e;s.style.left=(x??10+Math.random()*75)+'%';s.style.top='75%';room.append(s);setTimeout(()=>s.remove(),2200)}
+function flash(c,ms){B.classList.add(c);setTimeout(()=>B.classList.remove(c),ms)}
+function wake(t,e){last=Date.now();B.classList.remove('sleep');say(t);if(e){fx(e);fx(e)}B.classList.remove('hop');void B.offsetWidth;flash('hop',700)}
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let st=store('rio-st')||{food:80,joy:80,energy:80,t:Date.now()},drag=0,x=0,chase=0,walkT;
+const dog=$('dog'),toy=$('toy'),head=$('head'),has=c=>B.classList.contains(c),cl=v=>Math.max(0,Math.min(100,v));
+function add(f,j,e){st.food=cl(st.food+f);st.joy=cl(st.joy+j);st.energy=cl(st.energy+e);show()}
+function show(){store('rio-st',st);$('stats').innerHTML=[['🍖 Yemək','food'],['💛 Xoşbəxtlik','joy'],['⚡ Enerji','energy']].map(([n,k])=>`<p>${n} ${Math.round(st[k])}%<progress max="100" value="${st[k]}"></progress></p>`).join('')}
+function decay(){const hr=(Date.now()-st.t)/36e5;st.t=Date.now();add(-6*hr,-4*hr,has('sleep')?40*hr:-3*hr);B.classList.toggle('sad',st.food<30||st.joy<30)}
+function pose(p){B.classList.remove('stand','lie','walk','run');if(p)B.classList.add(p)}
+function go(to,fast){const max=room.clientWidth*.24;to=Math.max(-max,Math.min(max,to));const s=Math.max(.2,Math.abs(to-x)/(fast?200:60));pose(fast?'run':'walk');dog.style.transition=`translate ${s}s linear`;dog.style.translate=to+'px';x=to;clearTimeout(walkT);walkT=setTimeout(()=>{pose('stand');if(chase&&!drag){chase=0;toy.hidden=true;add(-4,18,-12);say('Tutdum! Gördün necə qaçdım?');fx('🎉');flash('happy',1200)}},s*1000)}
+function at(e){const r=room.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width]}
+function moveToy(e){const[a,b,w]=at(e);toy.style.left=a-20+'px';toy.style.top=b-20+'px';go(a-w/2,1)}
+function look(e){const[a,,w]=at(e),d=Math.max(-1,Math.min(1,(a-w/2-x)/90));head.style.rotate=d*14+'deg';head.style.translate=d*12+'px';if(Math.random()<.1){fx('💕');add(0,2,0);say('Burdan… bəli, düz qulağımın arxası!')}}
+function calm(){head.style.rotate=head.style.translate=''}
+room.onpointerdown=e=>{drag=1;room.setPointerCapture(e.pointerId);if(chase){last=Date.now();moveToy(e)}else{wake('Hav hav! Mənimləsən?','❤️');look(e)}};
+room.onpointermove=e=>{if(!drag)return;last=Date.now();if(chase)moveToy(e);else{look(e);B.classList.add('happy')}};
+room.onpointerup=room.onpointercancel=()=>{drag=0;calm();B.classList.remove('happy');if(chase)go(parseFloat(toy.style.left)+20-room.clientWidth/2,1)};
+$('bone').onclick=()=>{if(st.food>95)return say('Doymuşam, bir az sonra');wake('Nəm-nəm, təşəkkür edirəm!','🦴');add(25,5,3);flash('happy',1500)};
+$('ball').onclick=()=>{if(st.energy<20){pose('lie');return say('Yorğunam… bir az uzanım')}wake('Topu barmağınla gəzdir, arxasınca gələcəm!','🎾');chase=1;toy.hidden=false;toy.style.left='30px';toy.style.top='250px'};
+setInterval(()=>{decay();if(has('sleep')||drag||chase)return;
+if(st.food<30){pose('');say('Qarnım quruldayır… sümük var?');return}
+if(st.energy<25){pose('lie');say('Bu gün tənbəlliyim tutub');return}
+const r=Math.random();if(r<.4){go((Math.random()-.5)*200);say(st.joy<30?'Darıxmışam…':'Otağı bir gəzim')}else if(r<.6){pose('lie');say('Uzanıb səni seyr edirəm')}else if(r<.8){pose('');say('Otururam, mükafat varmı?')}else{pose('stand');flash('happy',1000);say('Mən dünyanın ən şən itiyəm!')}},8000);
+const memos=store('rio-memo')||{},sel=$('mon'),memo=$('memo');
+let cur=1;while(addM(cur)<=Date.now())cur++;
+for(let i=1;i<=cur;i++)sel.add(new Option(i+'-ci ay',i));
+sel.value=cur;const load=()=>memo.value=memos[sel.value]||'';sel.onchange=load;memo.oninput=()=>{memos[sel.value]=memo.value;store('rio-memo',memos)};load();decay();
+$('wx').onclick=()=>{mode=(mode+1)%4;wake(['Canlı/adi hava','Brr, soyuqdur!','Yağış yağır','Günəşli gündür'][mode])};
+function addM(k){const d=new Date(2026,8+k,1),m=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return new Date(Date.UTC(d.getFullYear(),d.getMonth(),Math.min(30,m),15,33))}
+function tick(){
+const now=new Date(),ms=now-S,d=Math.floor(ms/D),p=x=>String(x).padStart(2,'0');
+$('days').textContent=d+' gündür';
+$('th').textContent=p(Math.floor(ms/36e5)%24);$('tm').textContent=p(Math.floor(ms/6e4)%60);$('ts').textContent=p(Math.floor(ms/1e3)%60);
+let m=0;while(addM(m+1)<=now)m++;
+$('age').textContent=`Rio-nun yaşı: ${m>=12?Math.floor(m/12)+' il ':''}${m%12} ay ${Math.floor((now-addM(m))/D)} gün`;
+const L=[[0,'Körpə Rio: tanışlıq mərhələsi'],[3,'Balaca Rio: bir-birimizi kəşf edirik'],[6,'Gənc Rio: komanda olduq'],[12,'Böyük Rio: bir illik sevgi 🏆']];
+let i=L.findLastIndex(l=>m>=l[0]);$('lvl').textContent=L[i][1];
+const a=addM(L[i][0]),b=L[i+1]&&addM(L[i+1][0]);$('bar').value=b?(now-a)/(b-a):1;
+const today=now.toDateString(),party=d==100?'100-cü gününüz':m>0&&addM(m).toDateString()==today?m+' aylıq dönümünüz':'';
+const left=t=>Math.ceil((t-now)/D)+' gün';
+$('next').textContent=party?`Bu gün ${party}! 🎉`:(d<100?`100-cü günə ${left(+S+100*D)}, `:'')+`${m+1} aylığa ${left(addM(m+1))}`;
+if(party){fx('🎉');fx('🎈')}
+const h=now.getHours(),night=h>=22||h<7;
+B.classList.toggle('night',night);
+const cold=mode==1||(!mode&&temp!==null&&temp<12),rain=mode==2||(!mode&&wx);
+B.classList.toggle('cold',cold);B.classList.toggle('rain',rain);
+$('sky').textContent=(rain?'🌧':cold?'❄️':night?'🌙':'☀️')+(!mode&&temp!==null?' '+Math.round(temp)+'°':'');
+if(Date.now()-last>60000&&!chase){if(!B.classList.contains('sleep')){pose('');B.classList.add('sleep');say('Zzz… toxun, oyanım')}fx('💤',68)}
+else{fx(rain?'💧':cold?'❄️':++n%10?'🤎':'🐾')}
+if(h==19&&now.getMinutes()==33&&shown!=today){shown=today;$('love').hidden=false}
+if(n%4==0){B.classList.add('blink');setTimeout(()=>B.classList.remove('blink'),300)}
+}
+document.querySelectorAll('.sky').forEach(s=>{for(let i=0;i<28;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*(s.matches('.stars')?50:100)}%;animation-delay:-${Math.random()*3}s`;s.append(e)}});
+function weather(){fetch('https://api.open-meteo.com/v1/forecast?latitude=40.41&longitude=49.87&current=temperature_2m,precipitation').then(r=>r.json()).then(j=>{temp=j.current.temperature_2m;wx=j.current.precipitation>0}).catch(()=>{})}
+say('Salam! Mən Rio. Mənə toxun');weather();setInterval(weather,9e5);tick();setInterval(tick,1000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
